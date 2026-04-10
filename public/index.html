@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ticket Booking System</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      margin-top: 30px;
+    }
+
+    input {
+      padding: 8px;
+      margin: 10px;
+      width: 200px;
+    }
+
+    .container {
+      margin-top: 20px;
+    }
+
+    .seat {
+      display: inline-block;
+      padding: 15px 20px;
+      margin: 10px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .booked {
+      background: red;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🎟️ Ticket Booking System</h1>
+
+  <input type="text" id="username" placeholder="Enter your name">
+
+  <div class="container" id="seats"></div>
+
+ <script>
+  const seatsContainer = document.getElementById("seats");
+  const seats = 8;
+
+  let bookedSeats = {};
+
+  function renderSeats() {
+    seatsContainer.innerHTML = "";
+
+    for (let i = 1; i <= seats; i++) {
+      const seat = document.createElement("div");
+      seat.classList.add("seat");
+
+      if (bookedSeats[i]) {
+        seat.classList.add("booked");
+        seat.innerText = "Seat " + i + " (Booked by " + bookedSeats[i] + ")";
+      } else {
+        seat.innerText = "Seat " + i;
+        seat.onclick = () => bookSeat(i);
+      }
+
+      seatsContainer.appendChild(seat);
+    }
+  }
+
+  function bookSeat(seatNumber) {
+    const name = document.getElementById("username").value;
+
+    if (!name) {
+      alert("Please enter your name!");
+      return;
+    }
+
+    bookedSeats[seatNumber] = name;
+    renderSeats();
+  }
+
+  renderSeats();
+</script>
+
+</body>
+</html>
